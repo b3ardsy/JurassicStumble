@@ -1,5 +1,13 @@
 # Jurassic Tumble development standards
 
+## Working project and validation workspaces
+
+- Use `C:\Unreal\JurassicStumble\JurassicStumble.uproject` as the sole project for manual development and acceptance testing. Include this exact path in every implementation report and manual testing instruction. Keep disposable validation projects internal.
+- Create disposable validation projects under a dedicated root outside the standard repository, recovery backups, and Launcher discovery roots. Give each workspace a distinct, task-specific name. Use a distinct project descriptor name where Unreal's module setup supports it.
+- Prefer headless validation and isolated editor settings profiles where practical. Audit Unreal Editor recents and Epic Games Launcher registrations after validation. Reconcile only entries for the disposable projects involved and preserve the standard and unrelated project entries.
+- Export reports, screenshots, measurements, logs, and any unreleased package variants to a separate evidence location before retiring a validation workspace. Keep the evidence accessible after the workspace is retired.
+- After acceptance, retire or archive redundant validation workspaces. Resolve each candidate against an exact path allowlist and verify recoverable copies before removing originals. Exclude the standard project, protected recovery backups, and independent evidence directories from automated cleanup.
+
 ## Blueprint edit preflight
 
 - Record Git HEAD and status, the target package hashes, live dirty content and maps, and PIE state. Protect existing user edits and unsaved packages.
